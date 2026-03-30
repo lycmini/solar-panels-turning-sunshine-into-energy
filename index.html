@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Power Presentation</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #f8fafc; /* slate-50 */
+            overflow: hidden; /* Prevent scrolling */
+        }
+        .slide-enter {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for notes */
+        .notes-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .notes-scroll::-webkit-scrollbar-thumb {
+            background-color: #475569;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-center relative">
+
+    <!-- Background Decoration -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[100px]"></div>
+    </div>
+
+    <!-- Slides Container -->
+    <div id="slides-container" class="relative w-full max-w-6xl h-[80vh] px-8 md:px-16 flex items-center justify-center">
+        
+        <!-- Slide 1: Title -->
+        <div class="slide hidden flex-col items-center justify-center text-center w-full slide-enter" id="slide-0">
+            <!-- Cute Solar Panel SVG -->
+            <svg viewBox="0 0 100 100" class="w-40 h-40 mb-6 drop-shadow-[0_0_15px_rgba(56,189,248,0.5)]">
+                <rect x="15" y="30" width="70" height="50" rx="5" fill="#1e3a8a" stroke="#38bdf8" stroke-width="3"/>
+                <path d="M 38 30 L 38 80 M 62 30 L 62 80" stroke="#38bdf8" stroke-width="2"/>
+                <path d="M 15 46 L 85 46 M 15 63 L 85 63" stroke="#38bdf8" stroke-width="2"/>
+                <!-- Cute face -->
+                <circle cx="35" cy="55" r="4" fill="white"/>
+                <circle cx="65" cy="55" r="4" fill="white"/>
+                <path d="M 45 65 Q 50 70 55 65" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <!-- Sun -->
+                <circle cx="85" cy="15" r="8" fill="#fbbf24"/>
+                <path d="M 85 2 L 85 5 M 85 25 L 85 28 M 70 15 L 73 15 M 97 15 L 100 15 M 74 4 L 76 6 M 94 26 L 96 24 M 74 26 L 76 24 M 94 4 L 96 6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Solar Panels:</h1>
+            <h2 class="text-3xl md:text-5xl text-emerald-400 font-bold mb-8">Turning Sunshine Into Energy</h2>
+            <div class="mt-8 px-8 py-5 bg-slate-800/80 border border-slate-700 rounded-2xl text-slate-300 backdrop-blur-sm shadow-xl">
+                <p class="text-sm text-slate-400 uppercase tracking-widest mb-4 font-bold">Team Members</p>
+                <div class="flex flex-wrap justify-center gap-3 text-lg font-medium">
+                    <span class="bg-slate-700/50 px-4 py-1.5 rounded-full text-amber-300 border border-slate-600">Name 1</span>
+                    <span class="bg-slate-700/50 px-4 py-1.5 rounded-full text-amber-300 border border-slate-600">Name 2</span>
+                    <span class="bg-slate-700/50 px-4 py-1.5 rounded-full text-amber-300 border border-slate-600">Name 3</span>
+                    <span class="bg-slate-700/50 px-4 py-1.5 rounded-full text-amber-300 border border-slate-600">Name 4</span>
+                    <span class="bg-slate-700/50 px-4 py-1.5 rounded-full text-amber-300 border border-slate-600">Name 5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: How It Works -->
+        <div class="slide hidden flex-col justify-center w-full h-full slide-enter" id="slide-1">
+            <h2 class="text-4xl font-bold mb-12 text-center"><span class="text-emerald-400">How It Works:</span> The Photovoltaic Effect</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 flex flex-col items-center text-center">
+                    <div class="bg-amber-500/20 p-4 rounded-full mb-6">
+                        <i data-lucide="sun-dim" class="w-10 h-10 text-amber-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">1. Absorption</h3>
+                    <p class="text-slate-300">Silicon cells absorb sunlight (photons) hitting the panels.</p>
+                </div>
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 flex flex-col items-center text-center">
+                    <div class="bg-blue-500/20 p-4 rounded-full mb-6">
+                        <i data-lucide="zap" class="w-10 h-10 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">2. Generation</h3>
+                    <p class="text-slate-300">Electrons are released from the silicon, creating Direct Current (DC).</p>
+                </div>
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 flex flex-col items-center text-center">
+                    <div class="bg-emerald-500/20 p-4 rounded-full mb-6">
+                        <i data-lucide="home" class="w-10 h-10 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">3. Conversion</h3>
+                    <p class="text-slate-300">An <strong>Inverter</strong> converts DC to Alternating Current (AC) for home use.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Types of Solar Panels -->
+        <div class="slide hidden flex-col justify-center w-full h-full slide-enter" id="slide-2">
+            <h2 class="text-4xl font-bold mb-12 text-center text-amber-400">Types of Solar Panels</h2>
+            <div class="space-y-6">
+                <div class="flex items-start bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                    <div class="bg-slate-900 p-3 rounded-lg mr-6 shadow-inner border border-slate-600">
+                        <i data-lucide="layers" class="w-8 h-8 text-slate-300"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-2">1. Monocrystalline (單晶矽)</h3>
+                        <p class="text-slate-300">Highest efficiency (>19%), black color, takes up less space, but is more expensive.</p>
+                    </div>
+                </div>
+                <div class="flex items-start bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                    <div class="bg-blue-900/50 p-3 rounded-lg mr-6 border border-blue-800">
+                        <i data-lucide="grid" class="w-8 h-8 text-blue-400"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-2">2. Polycrystalline (多晶矽)</h3>
+                        <p class="text-slate-300">Average efficiency (~15%), blue color with a speckled look, lower cost.</p>
+                    </div>
+                </div>
+                <div class="flex items-start bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                    <div class="bg-emerald-900/50 p-3 rounded-lg mr-6 border border-emerald-800">
+                        <i data-lucide="smartphone" class="w-8 h-8 text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-2">3. Thin-Film (薄膜/非晶矽)</h3>
+                        <p class="text-slate-300">Lower efficiency (~10%), but flexible, lightweight, and cheapest to produce.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Advantages & Myths -->
+        <div class="slide hidden flex-col justify-center w-full h-full slide-enter" id="slide-3">
+            <h2 class="text-4xl font-bold mb-10 text-center">Advantages & <span class="text-red-400">Myth-Busting</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Pros -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 h-full flex flex-col justify-center">
+                    <h3 class="text-2xl font-bold text-emerald-400 mb-6 flex items-center"><i data-lucide="thumbs-up" class="mr-3"></i> Core Benefits</h3>
+                    <ul class="space-y-6 text-lg text-slate-300">
+                        <li>🌿 <strong>Eco-Friendly:</strong> Zero carbon footprint during operation.</li>
+                        <li>💰 <strong>Cost-Reducing:</strong> Lowers long-term electricity bills.</li>
+                        <li>🌍 <strong>Remote Power:</strong> Provides a stable power source for off-grid and remote areas.</li>
+                    </ul>
+                </div>
+                <!-- Myths -->
+                <div class="space-y-4">
+                    <div class="bg-red-900/20 p-8 rounded-2xl border border-red-800/50 h-full flex flex-col justify-center">
+                        <h4 class="text-2xl font-bold text-red-400 mb-4 flex items-center"><i data-lucide="alert-triangle" class="mr-3"></i> Myth: Short Lifespan & Waste?</h4>
+                        <p class="text-slate-300 text-lg leading-relaxed"><span class="text-emerald-400 font-bold">Fact:</span> Panels require very <strong>low maintenance</strong> and can reliably generate power for <strong>20-25 years</strong>. When they finally retire, modern panels (made mostly of glass and aluminum) are highly recyclable, not toxic waste.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Challenges & Future Tech -->
+        <div class="slide hidden flex-col justify-center w-full h-full slide-enter" id="slide-4">
+            <h2 class="text-4xl font-bold mb-12"><span class="text-amber-400">Challenges &</span> Future Tech</h2>
+            
+            <div class="bg-slate-800/80 p-6 rounded-xl border border-slate-700 mb-8 border-l-4 border-l-amber-500">
+                <h3 class="text-xl font-bold text-white mb-2">Current Challenges:</h3>
+                <p class="text-slate-300">Weather dependency (no sun at night) and physical space limits.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-800/40 p-6 rounded-xl border border-slate-700">
+                    <i data-lucide="battery-charging" class="w-8 h-8 text-emerald-400 mb-4"></i>
+                    <h4 class="text-lg font-bold text-white mb-2">Energy Storage</h4>
+                    <p class="text-sm text-slate-400">Advanced batteries (e.g., Tesla Powerwall) store daytime power for 24/7 use.</p>
+                </div>
+                <div class="bg-slate-800/40 p-6 rounded-xl border border-slate-700">
+                    <i data-lucide="layers" class="w-8 h-8 text-blue-400 mb-4"></i>
+                    <h4 class="text-lg font-bold text-white mb-2">Multi-Junction Cells</h4>
+                    <p class="text-sm text-slate-400">Combining different materials to capture a wider light spectrum, reaching >40% efficiency.</p>
+                </div>
+                <div class="bg-slate-800/40 p-6 rounded-xl border border-slate-700">
+                    <i data-lucide="focus" class="w-8 h-8 text-amber-400 mb-4"></i>
+                    <h4 class="text-lg font-bold text-white mb-2">Concentrated PV</h4>
+                    <p class="text-sm text-slate-400">Using lenses to focus sunlight onto tiny, highly efficient chips, reducing material costs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Solar Power in Taiwan -->
+        <div class="slide hidden flex-col justify-center w-full h-full slide-enter" id="slide-5">
+            <h2 class="text-4xl font-bold mb-12"><span class="text-blue-400">Solar Power</span> in Taiwan</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 flex flex-col justify-center">
+                    <h3 class="text-2xl font-semibold mb-8 text-emerald-400 text-center">Massive Capacity Growth</h3>
+                    <div class="flex items-end justify-center space-x-12 mb-6">
+                        <div class="text-center">
+                            <div class="h-12 w-20 bg-blue-900/80 rounded-t-xl mx-auto border-t border-x border-blue-700"></div>
+                            <p class="text-slate-300 mt-3 font-semibold">2016<br><span class="text-sm font-normal">1.2 GW</span></p>
+                        </div>
+                        <div class="text-center relative">
+                            <i data-lucide="trending-up" class="absolute -top-10 left-1/2 -translate-x-1/2 text-amber-400 w-8 h-8 drop-shadow-lg"></i>
+                            <div class="h-40 w-20 bg-emerald-500/80 rounded-t-xl mx-auto border-t border-x border-emerald-400"></div>
+                            <p class="text-emerald-400 mt-3 font-bold">2025<br><span class="text-sm text-slate-300 font-normal">15.5 GW</span></p>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-center text-sm">Taiwan's solar capacity has grown more than 12 times, making it the core of our energy transition.</p>
+                </div>
+                <div class="space-y-6 flex flex-col justify-center">
+                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 flex items-start">
+                        <i data-lucide="pie-chart" class="w-10 h-10 text-amber-400 mr-5 shrink-0"></i>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-2">42.2% of Green Energy</h4>
+                            <p class="text-slate-300 text-sm">Solar power accounts for the largest share of all renewable energy generation in Taiwan.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 flex items-start">
+                        <i data-lucide="map" class="w-10 h-10 text-emerald-400 mr-5 shrink-0"></i>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-2">Installation Strategy</h4>
+                            <p class="text-slate-300 text-sm">Prioritizing rooftop installations, while using unsuitable farmlands and dual-use spaces for ground panels.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Conclusion -->
+        <div class="slide hidden flex-col items-center justify-center text-center w-full h-full slide-enter" id="slide-6">
+            <i data-lucide="leaf" class="w-20 h-20 text-emerald-400 mb-8"></i>
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-8">The Future is Bright</h2>
+            <p class="text-xl md:text-2xl text-slate-300 max-w-3xl mb-12 leading-relaxed">
+                Solar power is the key to achieving <strong class="text-emerald-400">Net-Zero Emissions</strong>. With advancing efficiency and recycling technologies, our sustainable future is within reach.
+            </p>
+            <p class="text-amber-400 mt-6 text-3xl font-black tracking-widest">Thank You for Listening!</p>
+        </div>
+
+    </div>
+
+    <!-- Controls & Footer -->
+    <div class="absolute bottom-6 left-0 w-full px-8 flex justify-between items-end z-20 pointer-events-none">
+        <!-- Speaker Notes Toggle -->
+        <button id="toggle-notes" class="pointer-events-auto flex items-center bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-lg border border-slate-600 transition-colors">
+            <i data-lucide="mic" class="w-4 h-4 mr-2"></i> Speaker Notes
+        </button>
+
+        <!-- Navigation -->
+        <div class="pointer-events-auto flex items-center bg-slate-800/80 backdrop-blur-md rounded-full border border-slate-600 p-2 shadow-xl">
+            <button id="prev-btn" class="p-2 rounded-full hover:bg-slate-700 text-slate-300 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+            <span id="slide-counter" class="text-sm font-semibold px-4 text-slate-300 tracking-widest">1 / 7</span>
+            <button id="next-btn" class="p-2 rounded-full hover:bg-slate-700 text-slate-300 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Speaker Notes Panel -->
+    <div id="notes-panel" class="absolute bottom-24 left-8 w-80 max-h-64 bg-slate-800 border border-slate-600 rounded-xl shadow-2xl p-5 hidden flex-col z-30 opacity-95">
+        <div class="flex justify-between items-center mb-3 border-b border-slate-700 pb-2">
+            <h4 class="font-bold text-amber-400 flex items-center"><i data-lucide="book-open" class="w-4 h-4 mr-2"></i> Script (講稿)</h4>
+            <button id="close-notes" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div id="notes-content" class="text-slate-300 text-sm leading-relaxed overflow-y-auto notes-scroll pr-2 pb-2 flex-grow">
+            <!-- Notes injected via JS -->
+        </div>
+        <div id="notes-hint" class="mt-3 pt-2 border-t border-slate-700 text-xs text-emerald-400 font-semibold">
+            <!-- Hint injected via JS -->
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Slide State
+        let currentSlide = 0;
+        const totalSlides = 7;
+        const slides = document.querySelectorAll('.slide');
+        
+        // Speaker Notes Data
+        const speakerNotes = [
+            {
+                script: "Good morning, everyone. Today, our team will introduce how we can turn sunshine into energy using solar panels. We will explore how they work, the different technologies available, and how it is applied right here in Taiwan.",
+                hint: "💡 開場保持自信，順暢帶出新標題與團隊成員。"
+            },
+            {
+                script: "How does sunlight become electricity? It relies on the 'Photovoltaic Effect'. When sunlight hits the solar cells—which are safely protected by EVA film and tempered glass—it excites the electrons inside the silicon. This creates a Direct Current, or DC. Since our home appliances use Alternating Current (AC), an inverter is used to convert the electricity so we can use it safely.",
+                hint: "💡 配合畫面上的流程圖（吸收 -> 產生 -> 轉換），手勢跟著圖示移動。特別強調 Photovoltaic Effect (光電效應) 這個專有名詞。"
+            },
+            {
+                script: "Not all solar panels are the same. The most common type is Monocrystalline silicon. It has the highest conversion efficiency, over 19%, making it perfect for limited roof spaces, though it is more expensive. Polycrystalline panels are blue and more affordable but slightly less efficient. Finally, we have Thin-Film panels. They only have about 10% efficiency, but they are flexible and very light, making them great for curved surfaces or RVs.",
+                hint: "💡 可以用語氣強調 Monocrystalline (效率高但貴) 與 Thin-Film (效率低但輕薄可彎曲) 的對比。"
+            },
+            {
+                script: "We know solar is green, reduces bills, and is crucial for remote areas. Now, let's bust a common myth: some worry about their lifespan and waste. In reality, panels require very low maintenance and last for 20 to 25 years. And when they finally retire, they don't become toxic waste—they are highly recyclable.",
+                hint: "💡 提到偏遠地區 (remote areas) 時可以稍微放慢。講 Fact (真相) 破解迷思時可以加重語氣。"
+            },
+            {
+                script: "Of course, there are challenges, like relying on the weather. That is why the future lies in better Battery Energy Storage systems.\n\nScientists are also developing 'Multi-Junction Cells' that stack different materials to capture a wider spectrum of light, pushing efficiency past 40%. Another exciting tech is Concentrated Photovoltaics, or CPV, which uses lenses to focus a massive amount of sunlight onto a tiny, highly efficient solar chip, greatly reducing material costs.",
+                hint: "💡 這段展現了最高級的科技知識。CPV 和 Multi-Junction 聽起來非常專業，英文稍微放慢唸，讓聽眾吸收。"
+            },
+            {
+                script: "Let's look at how this applies to Taiwan. Solar power is the absolute core of our green energy transition. From 2016 to 2025, our installed capacity grew massively from 1.2 to 15.5 Gigawatts! It now accounts for over 42% of all renewable energy generation in Taiwan. Our strategy prioritizes rooftops, while safely utilizing unsuitable farmlands for ground installations.",
+                hint: "💡 這頁是結合環境部資料的亮點！強調數字 (12倍成長、42.2%)，展現對台灣現況的深刻了解。"
+            },
+            {
+                script: "In conclusion, solar power is a crucial key to achieving Net-Zero emissions. As technology improves efficiency and solves recycling issues, our energy future looks brighter than ever. Thank you so much for your time and for listening to our presentation!",
+                hint: "💡 結尾要有力，對觀眾表達感謝，完美結束報告！"
+            }
+        ];
+
+        // DOM Elements
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const counter = document.getElementById('slide-counter');
+        const notesBtn = document.getElementById('toggle-notes');
+        const notesPanel = document.getElementById('notes-panel');
+        const closeNotesBtn = document.getElementById('close-notes');
+        const notesContent = document.getElementById('notes-content');
+        const notesHint = document.getElementById('notes-hint');
+
+        // Update Slide Function
+        function updateSlide() {
+            // Toggle visibility
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.remove('hidden');
+                    slide.classList.add('flex');
+                    // Reset animation
+                    slide.style.animation = 'none';
+                    slide.offsetHeight; /* trigger reflow */
+                    slide.style.animation = null; 
+                } else {
+                    slide.classList.add('hidden');
+                    slide.classList.remove('flex');
+                }
+            });
+
+            // Update counter
+            counter.innerText = `${currentSlide + 1} / ${totalSlides}`;
+
+            // Update button states
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+
+            // Update Notes
+            notesContent.innerText = speakerNotes[currentSlide].script;
+            notesHint.innerText = speakerNotes[currentSlide].hint;
+        }
+
+        // Event Listeners for Navigation
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            }
+        });
+
+        // Touch Swipe Navigation for Mobile/Tablets
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const threshold = 50; // minimum distance to be considered a swipe
+            if (touchStartX - touchEndX > threshold) {
+                // Swipe Left -> Next Slide
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            }
+            if (touchEndX - touchStartX > threshold) {
+                // Swipe Right -> Prev Slide
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            }
+        }
+
+        // Speaker Notes Toggle
+        notesBtn.addEventListener('click', () => {
+            notesPanel.classList.toggle('hidden');
+            notesPanel.classList.toggle('flex');
+        });
+
+        closeNotesBtn.addEventListener('click', () => {
+            notesPanel.classList.add('hidden');
+            notesPanel.classList.remove('flex');
+        });
+
+        // Initialize first slide
+        updateSlide();
+        
+        // Ensure first slide is visible initially to prevent flicker
+        slides[0].classList.remove('hidden');
+        slides[0].classList.add('flex');
+    </script>
+</body>
+</html>
